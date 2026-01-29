@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pac-Ashoka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Pac-Ashoka</h1>
+    <p class="desc">
+      Help Ashoka get through the maze while gobbling up pellets. Every BIG pellet (power pellet) you receive will trigger a question from Topic 4 Lesson 6.
+      If you get it correct, you get 10 seconds of invincibility. If incorrect, the game continues. Once Ashoka beats the level, you move on to the next board.
+      There is a leaderboard.
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="game-panel">
+      <div class="hud">
+        <div class="hud-left">
+          <div class="hud-item">Level: <span id="level">1</span></div>
+          <div class="hud-item">Score: <span id="score">0</span></div>
+        </div>
+
+        <div class="hud-right">
+          <button id="startBtn" class="btn">Start</button>
+          <button id="muteBtn" class="btn">Mute</button>
+          <label class="scale">
+            Size
+            <input id="scaleSlider" type="range" min="18" max="32" value="24" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-wrap">
+        <div class="grid" aria-label="Pac-Ashoka board"></div>
+      </div>
+
+      <div class="hint">Controls: Arrow keys. Answer the question after each BIG pellet. Correct answers scare the ghosts for 10 seconds.</div>
+    </section>
+
+    <aside class="leaderboard" aria-label="Leaderboard">
+      <h2>Leaderboard</h2>
+      <ol id="leaderboardList" class="leaderboard-list"></ol>
+
+      <div class="lb-actions">
+        <input id="playerName" class="input" maxlength="12" placeholder="Name" />
+        <button id="saveScoreBtn" class="btn">Save score</button>
+        <button id="resetLbBtn" class="btn btn-ghost">Reset</button>
+      </div>
+      <div id="scoreStatus" class="lb-status" aria-live="polite"></div>
+      <div class="lb-note">Saved locally (this browser only).</div>
+    </aside>
+  </main>
+
+  <div id="modalOverlay" class="modal hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+      <h3 id="qTitle">Topic 4 Lesson 6</h3>
+      <div id="qText" class="q-text"></div>
+      <div id="qChoices" class="choices"></div>
+      <div id="qFeedback" class="feedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+  <div id="bonusOverlay" class="bonus hidden" aria-hidden="true">
+    <div class="bonus-card" role="dialog" aria-modal="true" aria-labelledby="bonusTitle">
+      <h3 id="bonusTitle">Bonus Round</h3>
+      <p id="bonusDesc" class="bonus-desc"></p>
+
+      <div class="bonus-content">
+        <video id="bonusVideo" class="bonus-video" playsinline></video>
+
+        <div class="bonus-side">
+          <div class="bonus-timer" aria-label="Time until Ghost Karana catches you">
+            <div id="bonusTimerBar" class="bonus-timer-bar"></div>
+          </div>
+
+          <div id="bonusStatus" class="bonus-status"></div>
+          <div id="bonusQText" class="bonus-qtext"></div>
+          <div id="bonusChoices" class="bonus-choices"></div>
+          <div id="bonusFeedback" class="bonus-feedback" aria-live="polite"></div>
+
+          <button id="bonusStartBtn" class="btn btn-ghost hidden">Begin Bonus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Title Screen (video + START GAME link) -->
+  <div id="splash" class="splash">
+    <video id="titleVideo" class="splash-video" autoplay muted loop playsinline preload="auto">
+      <source src="title.mp4" type="video/mp4" />
+    </video>
+    <div class="splash-overlay">
+      <div class="splash-top">
+        <div class="splash-title">Pac-Ashoka</div>
+        <div class="splash-desc">
+          Help Ashoka get through the maze while gobbling up pellets. Power Pellets trigger a question from Topic 4 Lesson 6.
+          If you get it correct, you get <b>10 seconds</b> of invincibility. If incorrect, the game continues.
+          Beat the level to advance — and face a bonus round between stages.
+        </div>
+      </div>
+
+      <a id="titleStartLink" class="start-link blink" href="#">START GAME</a>
+
+      <div class="splash-bottom">(Arrow Keys / WASD to move · Space to pause · Audio starts after you click START GAME)</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
